@@ -187,7 +187,7 @@ window.TRAINING_DATA = {
           restSeconds: 60,
           defaultWeight: 45,
           muscles: ['کل عضلات پشت', 'میانه پشت', 'جلوبازو'],
-          anim: 'chestRow',
+          anim: 'machineChestRow',
           steps: [
             'سینه را محکم به پد جلویی بچسبانید و پاها را ثابت روی زمین بگذارید.',
             'دستگیره‌ها را به سمت عقب بکشید، ۱ ثانیه کتف‌ها را به هم نزدیک کنید و آهسته (۲ ثانیه) برگردانید.'
@@ -247,7 +247,7 @@ window.TRAINING_DATA = {
           restSeconds: 60,
           defaultWeight: 45,
           muscles: ['سینه میانی', 'پشت بازو'],
-          anim: 'inclinePress',
+          anim: 'machineChestPress',
           steps: [
             'صندلی را طوری تنظیم کنید که دستگیره‌ها هم‌سطح وسط سینه باشند.',
             'پشت را کامل به تکیه‌گاه بچسبانید و با کنترل کامل پرس کنید.'
@@ -432,7 +432,7 @@ window.TRAINING_DATA = {
           restSeconds: 30,
           timed: true,
           muscles: ['چربی‌سوزی ۲ برابری', 'باسن', 'ساق'],
-          anim: 'briskWalk',
+          anim: 'inclineWalk',
           steps: [
             'شیب تردمیل را بین ۶ تا ۸ درصد و سرعت را ۴.۲ تا ۵ km/h بگذارید و بدون گرفتن دستگیره راه بروید.',
             'اگر کمرتان کوچک‌ترین سفتی حس کرد، فوراً جایش بروید روی دوچرخه ثابت.'
@@ -506,7 +506,7 @@ window.TRAINING_DATA = {
           restSeconds: 45,
           defaultWeight: 10,
           muscles: ['جلوبازو (سر دراز Biceps)'],
-          anim: 'bicepCurl',
+          anim: 'inclineDbCurl',
           steps: [
             'روی میز شیب ۶۰ درجه تکیه دهید و بازوها را کنار بدن ثابت نگه دارید.',
             'بدون تکان دادن کمر و شانه، دمبل‌ها را بالا بیاورید و آرام پایین برگردانید.'
@@ -546,7 +546,7 @@ window.TRAINING_DATA = {
           restSeconds: 45,
           defaultWeight: 10,
           muscles: ['جلوبازو', 'بازویی', 'ساعد'],
-          anim: 'bicepCurl',
+          anim: 'seatedHammerCurl',
           steps: [
             'روی نیمکت با تکیه‌گاه بنشینید، کف دست‌ها روبه‌روی هم و دمبل را صاف بالا بیاورید.'
           ],
@@ -616,7 +616,7 @@ window.TRAINING_DATA = {
           restSeconds: 60,
           defaultWeight: 20,
           muscles: ['زیربغل', 'میانه پشت', 'ثبات ضدچرخش'],
-          anim: 'chestRow',
+          anim: 'singleArmDbRow',
           steps: [
             'یک دست و یک زانو را محکم روی میز بگذارید تا کمر کاملاً افقی و ثابت مثل میز بماند.',
             'دمبل را به سمت لگن عقب بکشید (نه عمودی به سمت شانه) و بدون چرخاندن کمر پایین بیاورید.'
@@ -656,7 +656,7 @@ window.TRAINING_DATA = {
           restSeconds: 60,
           defaultWeight: 35,
           muscles: ['پهنای زیربغل (V-Taper)', 'جلوبازو'],
-          anim: 'latPulldown',
+          anim: 'assistedPullup',
           steps: [
             'وزنه کمکی را طوری تنظیم کنید که ۱۰ تا ۱۲ تکرار تمیز بزنید (هرچه وزنه کمکی کمتر، سخت‌تر!).',
             'شکم را کمی سفت نگه دارید تا پاها به عقب تاب نخورند و کمر قوس نگیرد.'
@@ -696,7 +696,7 @@ window.TRAINING_DATA = {
           restSeconds: 45,
           defaultWeight: 25,
           muscles: ['پشت شانه', 'بالای پشت'],
-          anim: 'pecDeck',
+          anim: 'reversePecDeck',
           steps: [
             'رو به دستگاه بنشینید، سینه کامل روی پد؛ دست‌ها را به طرفین و عقب باز کنید.',
             'حرکت را از پشت شانه بزنید و از کمر تاب ندهید.'
@@ -765,7 +765,7 @@ window.TRAINING_DATA = {
           restSeconds: 90,
           defaultWeight: 60,
           muscles: ['باسن (Glute Max)', 'همسترینگ'],
-          anim: 'gluteBridge',
+          anim: 'hipThrust',
           steps: [
             'پشت روی پد، چانه کمی به سمت سینه (چشم‌ها به جلو)، شکم سفت و با فشار پاشنه‌ها لگن را بالا ببرید.',
             'در خط کاملاً صاف ۱ ثانیه باسن را منقبض کنید — به هیچ وجه بالاتر نروید که کمر قوس بگیرد!'

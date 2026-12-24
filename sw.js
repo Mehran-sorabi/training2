@@ -1,12 +1,12 @@
-const CACHE_NAME = 'spinesafe-v3';
+const CACHE_NAME = 'spinesafe-v4';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=3',
-  './data.js?v=3',
-  './animator.js?v=3',
-  './app.js?v=3',
-  './manifest.json?v=3',
+  './styles.css?v=4',
+  './data.js?v=4',
+  './animator.js?v=4',
+  './app.js?v=4',
+  './manifest.json?v=4',
   './icon.svg'
 ];
 
@@ -25,7 +25,6 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Network-First strategy: ALWAYS fetch latest update when online, fallback to cache offline!
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(

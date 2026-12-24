@@ -6,7 +6,8 @@
   const defaultState = {
     selectedDayId: 'day1',
     openExId: null,
-    openGuides: {},      // { [exId]: boolean }
+    openGuides: {},      // { [exId]: boolean } -> extra text tips
+    hideVideo: false,    // false = live short form video is ALWAYS visible on open exercise!
     soundOn: true,
     lightMode: false,
     todayPain: 1,
@@ -581,7 +582,7 @@
     return { totalSets, doneSets, totalVol, allDone };
   }
 
-  // --- Animation Lifecycle (Only active when a card's guide drawer is open) ---
+  // --- Animation Lifecycle (Auto-plays live form video on the currently open exercise!) ---
   function stopPlayer(exId) {
     const p = activePlayers.get(exId);
     if (p) {
@@ -596,7 +597,9 @@
   }
 
   function syncPlayerForCard(card, ex, progColor) {
-    const shouldPlay = card.classList.contains('open') && !!state.openGuides[ex.id];
+    const vbox = card.querySelector('.video-box');
+    if (vbox) vbox.classList.toggle('minimized', !!state.hideVideo);
+    const shouldPlay = card.classList.contains('open') && !state.hideVideo;
     if (!shouldPlay) {
       stopPlayer(ex.id);
       return;
@@ -961,6 +964,19 @@
         </div>
 
         <div class="ex-body">
+          <div class="video-box${state.hideVideo ? ' minimized' : ''}">
+            <canvas class="video-canvas" width="360" height="210"></canvas>
+            <div class="video-controls">
+              <span class="phase-label">Form guide ready...</span>
+              <div class="vc-btns">
+                <button type="button" class="vc-btn btn-play active" title="Play/Pause">⏸</button>
+                <button type="button" class="vc-btn btn-slow" title="Slow motion">0.5x</button>
+                <a class="vc-btn" href="${ytUrl}" target="_blank" rel="noopener" title="YouTube Form">YT</a>
+                <button type="button" class="vc-btn btn-hide-vid" title="Hide/Show Video">${state.hideVideo ? 'Show' : 'Hide'}</button>
+              </div>
+            </div>
+          </div>
+
           <div class="overload-slot"></div>
 
           <div class="sets-box">
@@ -985,25 +1001,14 @@
           </div>
 
           <button type="button" class="btn btn-toggle-guide">
-            ${guideOpen ? '🔼 بستن ویدیو و راهنمای حرکت' : '🎬 نمایش انیمیشن حرکت و نکات فرم'}
+            ${guideOpen ? '🔼 بستن مراحل اجرا' : '📋 مراحل اجرای حرکت و عضلات درگیر'}
           </button>
 
           <div class="guide-drawer${guideOpen ? ' open' : ''}">
-            <div class="video-box">
-              <canvas class="video-canvas" width="360" height="210"></canvas>
-              <div class="video-controls">
-                <span class="phase-label">در حال پخش حرکت...</span>
-                <div class="vc-btns">
-                  <button type="button" class="vc-btn btn-play active">⏸</button>
-                  <button type="button" class="vc-btn btn-slow">0.5x</button>
-                </div>
-              </div>
-            </div>
             <div class="meta-chips">${musclesHtml}</div>
             <ol class="steps-list">
               ${ex.steps.map((st) => `<li>${st}</li>`).join('')}
             </ol>
-            <a class="btn" href="${ytUrl}" target="_blank" rel="noopener">🎬 مشاهده ویدیو واقعی در یوتیوب</a>
           </div>
         </div>
       `;
@@ -1108,7 +1113,7 @@
         });
       }
 
-      // Toggle Form Animation Guide Drawer in-place
+      // Toggle Text Steps Drawer in-place
       const guideBtn = card.querySelector('.btn-toggle-guide');
       const drawer = card.querySelector('.guide-drawer');
       guideBtn.addEventListener('click', () => {
@@ -1116,13 +1121,13 @@
         state.openGuides[ex.id] = openNow;
         saveState();
         drawer.classList.toggle('open', openNow);
-        guideBtn.textContent = openNow ? '🔼 بستن ویدیو و راهنمای حرکت' : '🎬 نمایش انیمیشن حرکت و نکات فرم';
-        syncPlayerForCard(card, ex, prog.color);
+        guideBtn.textContent = openNow ? '🔼 بستن مراحل اجرا' : '📋 مراحل اجرای حرکت و عضلات درگیر';
       });
 
-      // Animation Play/Slow buttons
+      // Animation Play/Slow/Hide buttons
       const btnPlay = card.querySelector('.btn-play');
       const btnSlow = card.querySelector('.btn-slow');
+      const btnHideVid = card.querySelector('.btn-hide-vid');
       btnPlay.addEventListener('click', () => {
         const player = activePlayers.get(ex.id);
         if (!player) return;
@@ -1137,6 +1142,16 @@
         const slow = player.speed === 1;
         player.setSpeed(slow ? 0.5 : 1);
         btnSlow.classList.toggle('active', slow);
+      });
+      btnHideVid.addEventListener('click', () => {
+        state.hideVideo = !state.hideVideo;
+        saveState();
+        document.querySelectorAll('#exerciseList .ex-card').forEach((c) => {
+          const b = c.querySelector('.btn-hide-vid');
+          if (b) b.textContent = state.hideVideo ? 'Show' : 'Hide';
+          const exItem = prog.exercises.find((e) => e.id === c.dataset.exId);
+          if (exItem) syncPlayerForCard(c, exItem, prog.color);
+        });
       });
 
       list.appendChild(card);
@@ -1531,7 +1546,7 @@
 
   // Service worker with automatic immediate update activation
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js?v=3').then((reg) => {
+    navigator.serviceWorker.register('./sw.js?v=4').then((reg) => {
       reg.update().catch(() => {});
     }).catch(() => {});
   }
