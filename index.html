@@ -2,32 +2,50 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#080c14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SpineSafe Pro — برنامه هوشمند ۵ روزه عضله‌سازی، چربی‌سوزی و ضدکمردرد</title>
-  <link rel="manifest" href="./manifest.json" />
+  <title>SpineSafe Pro — 5-Day Smart Gym Tracker</title>
+  <link rel="manifest" href="./manifest.json?v=3" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header -->
-    <header class="top-header">
-      <div class="brand">
-        <img class="brand-icon" src="./icon.svg" alt="SpineSafe" />
-        <div>
-          <h1>SpineSafe Pro</h1>
-          <p>شمارنده ست، تایمر و افزایش هوشمند وزنه</p>
+    <!-- Sticky Top Header + Live Rest Banner -->
+    <header class="top-header" id="topHeader">
+      <div class="header-main">
+        <div class="brand">
+          <img class="brand-icon" src="./icon.svg" alt="SpineSafe" />
+          <div>
+            <h1>SpineSafe Pro</h1>
+            <p id="headerSub" class="ltr-inline">Day 1 • 0/0 Sets • 00:00</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="soundToggle" class="icon-btn" title="Sound">🔊</button>
+          <button id="themeToggle" class="icon-btn" title="Theme">☀️</button>
         </div>
       </div>
-      <div class="header-actions">
-        <button id="soundToggle" class="icon-btn" title="صدای تایمر">🔊</button>
-        <button id="themeToggle" class="icon-btn" title="تغییر تم">☀️</button>
+
+      <!-- Unmissable Sticky Top Rest / Work Timer Bar -->
+      <div id="topTimerBar" class="top-timer-bar">
+        <div class="tt-info">
+          <span id="ttLabel" class="tt-label">REST TIMER</span>
+          <strong id="ttClock" class="tt-clock">01:00</strong>
+        </div>
+        <div class="tt-btns" dir="ltr">
+          <button id="ttMinus" type="button" class="tt-btn">-15s</button>
+          <button id="ttPlus" type="button" class="tt-btn">+15s</button>
+          <button id="ttSkip" type="button" class="tt-btn skip">Skip ✕</button>
+        </div>
+        <div class="tt-progress-wrap">
+          <div id="ttProgress" class="tt-progress-fill" style="width:100%"></div>
+        </div>
       </div>
     </header>
 
@@ -36,214 +54,226 @@
       <section id="tab-workout" class="tab-panel active">
         <div id="dayStrip" class="day-strip"></div>
 
-        <!-- Live Session & Pain Guard Bar -->
-        <div class="session-bar">
-          <div class="session-stats">
-            <div class="ss-item">
-              <span class="ss-lbl">⏱️ زمان جلسه</span>
-              <strong id="sessionClock" class="ss-val ltr">00:00</strong>
+        <!-- Compact, Easy-to-Use Workout Summary Card -->
+        <div class="workout-overview">
+          <div class="wo-top">
+            <div class="wo-titles">
+              <h2 id="dayTitle">بالاتنه قدرتی و چربی‌سوز</h2>
+              <p id="dayFocus">سوپرست سینه و پشت — صفر فشار کمر</p>
             </div>
-            <div class="ss-item">
-              <span class="ss-lbl">🔢 ست‌های انجام‌شده</span>
-              <strong id="sessionSets" class="ss-val ltr">0 / 0</strong>
+            <button id="btnFinishSession" type="button" class="btn-finish-top">✅ ثبت جلسه</button>
+          </div>
+
+          <div class="wo-metrics" dir="ltr">
+            <div class="wo-metric">
+              <span class="wm-val" id="sessionSets">0 / 0</span>
+              <span class="wm-lbl">SETS DONE</span>
             </div>
-            <div class="ss-item">
-              <span class="ss-lbl">🏋️ حجم کل</span>
-              <strong id="sessionVol" class="ss-val ltr">0 kg</strong>
+            <div class="wo-metric">
+              <span class="wm-val" id="sessionClock">00:00</span>
+              <span class="wm-lbl">TIME</span>
+            </div>
+            <div class="wo-metric">
+              <span class="wm-val" id="sessionVol">0 kg</span>
+              <span class="wm-lbl">VOLUME</span>
             </div>
           </div>
-          <div class="pain-guard-row">
-            <span class="pg-label">🛡️ درد کمر امروز:</span>
-            <div id="painPills" class="pain-pills">
-              <button class="pg-pill" data-pain="0">۰ عالی</button>
-              <button class="pg-pill" data-pain="1">۱-۲ خفیف</button>
-              <button class="pg-pill" data-pain="3">۳ متوسط</button>
-              <button class="pg-pill warn" data-pain="5">۴+ احتیاط</button>
+
+          <div class="progress-track"><div id="dayProgressFill" class="progress-fill" style="width:0%"></div></div>
+
+          <div class="pain-compact">
+            <span class="pc-lbl">🛡️ درد کمر امروز:</span>
+            <div id="painPills" class="pain-pills" dir="ltr">
+              <button type="button" class="pg-pill" data-pain="0">0 Great</button>
+              <button type="button" class="pg-pill" data-pain="1">1-2 Mild</button>
+              <button type="button" class="pg-pill" data-pain="3">3 Mod</button>
+              <button type="button" class="pg-pill warn" data-pain="5">4+ Safe</button>
             </div>
-          </div>
-          <div class="session-actions">
-            <button id="btnToggleSession" class="btn primary">▶ شروع جلسه</button>
-            <button id="btnFinishSession" class="btn amber">✅ پایان و ثبت رکورد</button>
           </div>
         </div>
 
-        <div id="dayHero" class="day-hero"></div>
+        <!-- All Complete Celebration Banner -->
+        <div id="dayDoneBanner" class="day-done-banner">
+          <div>
+            <strong>🎉 همه حرکات امروز تمام شد!</strong>
+            <p>خسته نباشی! روی دکمه زیر بزن تا رکوردها و افزایش وزنه جلسه بعد ذخیره شود.</p>
+          </div>
+          <button id="btnFinishBanner" type="button" class="btn primary">🏆 ذخیره و پایان جلسه</button>
+        </div>
+
+        <!-- Exercise Cards Container -->
         <div id="exerciseList" class="ex-list"></div>
       </section>
 
       <!-- TAB 2: TIMERS (REST + HIIT BIKE + BOXING) -->
       <section id="tab-timers" class="tab-panel">
         <div class="card">
-          <h3>⏱️ تایمر استراحت بین ست‌ها</h3>
+          <h3>⏱️ Rest Timer (تایمر استراحت بین ست)</h3>
           <div class="timer-ring-wrap">
             <div id="mainRestClock" class="big-clock">01:00</div>
-            <div id="mainRestStatus" class="muted-sub">آماده شروع استراحت (با تیک هر ست خودکار شروع می‌شود)</div>
+            <div id="mainRestStatus" class="muted-sub">با تیک زدن هر ست، تایمر استراحت خودکار بالا روشن می‌شود</div>
           </div>
-          <div class="preset-grid">
-            <button class="preset-btn" data-rest="30">۳۰ ثانیه</button>
-            <button class="preset-btn" data-rest="45">۴۵ ثانیه</button>
-            <button class="preset-btn active" data-rest="60">۱ دقیقه</button>
-            <button class="preset-btn" data-rest="75">۷۵ ثانیه</button>
-            <button class="preset-btn" data-rest="90">۱:۳۰ دقیقه</button>
-            <button class="preset-btn" data-rest="120">۲ دقیقه</button>
+          <div class="preset-grid" dir="ltr">
+            <button type="button" class="preset-btn" data-rest="30">30s</button>
+            <button type="button" class="preset-btn" data-rest="45">45s</button>
+            <button type="button" class="preset-btn active" data-rest="60">60s</button>
+            <button type="button" class="preset-btn" data-rest="75">75s</button>
+            <button type="button" class="preset-btn" data-rest="90">90s</button>
+            <button type="button" class="preset-btn" data-rest="120">120s</button>
           </div>
-          <div class="ex-actions">
-            <button id="btnStartRest" class="btn primary">▶ شروع</button>
-            <button id="btnSubRest" class="btn">-۱۵ث</button>
-            <button id="btnAddRest" class="btn">+۱۵ث</button>
-            <button id="btnResetRest" class="btn">↺ ریست</button>
+          <div class="ex-actions" dir="ltr">
+            <button id="btnStartRest" type="button" class="btn primary">▶ Start</button>
+            <button id="btnSubRest" type="button" class="btn">-15s</button>
+            <button id="btnAddRest" type="button" class="btn">+15s</button>
+            <button id="btnResetRest" type="button" class="btn">↺ Reset</button>
           </div>
         </div>
 
         <!-- HIIT Bike Timer -->
         <div class="card">
-          <h3>🚴 تایمر انفجاری HIIT دوچرخه ثابت (روز ۳)</h3>
+          <h3>🚴 HIIT Bike Timer (دوچرخه ثابت — روز ۳)</h3>
           <div class="spine-tip">
-            <strong>چربی‌سوزی بدون ضربه:</strong> ۳۰ ثانیه رکاب سنگین و سریع + ۶۰ ثانیه آرام — صفر فشار به مهره سمت راست کمر!
+            <strong>چربی‌سوزی بدون ضربه:</strong> 30s رکاب سریع و سنگین + 60s آرام — صفر فشار روی مهره سمت راست کمر!
           </div>
-          <div class="form-grid-3">
+          <div class="form-grid-3" dir="ltr">
             <div class="field">
-              <label>تعداد دور</label>
+              <label>Rounds</label>
               <select id="hiitRounds">
-                <option value="6">۶ دور</option>
-                <option value="8" selected>۸ دور</option>
-                <option value="10">۱۰ دور</option>
-                <option value="12">۱۲ دور</option>
+                <option value="6">6 Rounds</option>
+                <option value="8" selected>8 Rounds</option>
+                <option value="10">10 Rounds</option>
+                <option value="12">12 Rounds</option>
               </select>
             </div>
             <div class="field">
-              <label>اسپرینت (تند)</label>
+              <label>Sprint</label>
               <select id="hiitWork">
-                <option value="20">۲۰ ثانیه</option>
-                <option value="30" selected>۳۰ ثانیه</option>
-                <option value="40">۴۰ ثانیه</option>
+                <option value="20">20 sec</option>
+                <option value="30" selected>30 sec</option>
+                <option value="40">40 sec</option>
               </select>
             </div>
             <div class="field">
-              <label>ریکاوری (آرام)</label>
+              <label>Easy</label>
               <select id="hiitRest">
-                <option value="45">۴۵ ثانیه</option>
-                <option value="60" selected>۶۰ ثانیه</option>
-                <option value="90">۹۰ ثانیه</option>
+                <option value="45">45 sec</option>
+                <option value="60" selected>60 sec</option>
+                <option value="90">90 sec</option>
               </select>
             </div>
           </div>
           <div class="timer-ring-wrap">
-            <div id="hiitPhaseBadge" class="chip blue">آماده برای دور ۱ از ۸</div>
+            <div id="hiitPhaseBadge" class="chip blue">Ready — Round 1 / 8</div>
             <div id="hiitClock" class="big-clock" style="color:#38bdf8;">00:30</div>
           </div>
-          <div class="ex-actions">
-            <button id="btnStartHiit" class="btn primary">🚀 شروع HIIT</button>
-            <button id="btnStopHiit" class="btn">⏹ توقف</button>
+          <div class="ex-actions" dir="ltr">
+            <button id="btnStartHiit" type="button" class="btn primary">🚀 Start HIIT</button>
+            <button id="btnStopHiit" type="button" class="btn">⏹ Stop</button>
           </div>
         </div>
 
         <!-- Boxing Round Timer -->
         <div class="card">
-          <h3>🥊 تایمر راند بوکس (فقط وقتی درد کمر ≤ ۲ باشد)</h3>
-          <div class="form-grid">
+          <h3>🥊 Boxing Timer (تایمر راند بوکس)</h3>
+          <div class="form-grid" dir="ltr">
             <div class="field">
-              <label>تعداد راند</label>
+              <label>Rounds</label>
               <select id="boxRounds">
-                <option value="3" selected>۳ راند</option>
-                <option value="4">۴ راند</option>
-                <option value="6">۶ راند</option>
+                <option value="3" selected>3 Rounds</option>
+                <option value="4">4 Rounds</option>
+                <option value="6">6 Rounds</option>
               </select>
             </div>
             <div class="field">
-              <label>مدت هر راند</label>
+              <label>Round Time</label>
               <select id="boxWork">
-                <option value="120" selected>۲:۰۰ دقیقه</option>
-                <option value="150">۲:۳۰ دقیقه</option>
-                <option value="180">۳:۰۰ دقیقه</option>
+                <option value="120" selected>02:00</option>
+                <option value="150">02:30</option>
+                <option value="180">03:00</option>
               </select>
             </div>
           </div>
           <div class="timer-ring-wrap">
-            <div id="boxPhaseBadge" class="chip amber">آماده برای راند ۱</div>
+            <div id="boxPhaseBadge" class="chip amber">Ready — Round 1</div>
             <div id="boxClock" class="big-clock" style="color:#fbbf24;">02:00</div>
           </div>
-          <div class="ex-actions">
-            <button id="btnStartBox" class="btn primary">🔔 شروع بوکس</button>
-            <button id="btnStopBox" class="btn">⏹ توقف</button>
+          <div class="ex-actions" dir="ltr">
+            <button id="btnStartBox" type="button" class="btn primary">🔔 Start Boxing</button>
+            <button id="btnStopBox" type="button" class="btn">⏹ Stop</button>
           </div>
         </div>
       </section>
 
       <!-- TAB 3: NUTRITION & PROGRESS -->
       <section id="tab-progress" class="tab-panel">
-        <!-- Daily Quick Protein & Water Tracker -->
         <div class="card">
-          <h3>🍗 ردیاب سریع پروتئین و آب امروز (اقتصادی استرالیا)</h3>
+          <h3>🍗 پروتئین و آب امروز (اقتصادی استرالیا)</h3>
           <div class="macro-bars">
             <div class="mb-row">
               <div class="mb-head">
                 <span>پروتئین امروز</span>
-                <strong id="protText">0 / 160 گرم</strong>
+                <strong id="protText" class="ltr">0 / 160 g (0%)</strong>
               </div>
               <div class="progress-track"><div id="protBar" class="progress-fill" style="width:0%"></div></div>
             </div>
             <div class="mb-row">
               <div class="mb-head">
                 <span>آب امروز</span>
-                <strong id="waterText">0.0 / 3.5 لیتر</strong>
+                <strong id="waterText" class="ltr">0.0 / 3.5 L (0%)</strong>
               </div>
               <div class="progress-track"><div id="waterBar" class="progress-fill blue-fill" style="width:0%"></div></div>
             </div>
           </div>
           <div id="quickFoodGrid" class="quick-food-grid"></div>
           <div class="ex-actions">
-            <button id="btnAddWater" class="btn primary">💧 +۰.۵ لیتر آب</button>
-            <button id="btnAddCustomProt" class="btn">+۱۰ گرم پروتئین</button>
-            <button id="btnResetDailyFood" class="btn">↺ ریست امروز</button>
+            <button id="btnAddWater" type="button" class="btn primary">💧 +0.5L آب</button>
+            <button id="btnAddCustomProt" type="button" class="btn">+10g پروتئین</button>
+            <button id="btnResetDailyFood" type="button" class="btn">↺ ریست امروز</button>
           </div>
         </div>
 
-        <!-- Weight & Pain Tracker -->
         <div class="card">
-          <h3>📊 ثبت وزن و سطح کمردرد (۰ تا ۱۰)</h3>
-          <div class="form-grid">
+          <h3>📊 ثبت وزن بدن و درد کمر</h3>
+          <div class="form-grid" dir="ltr">
             <div class="field">
-              <label>وزن امروز (کیلوگرم)</label>
-              <input id="inpWeight" type="number" step="0.1" placeholder="مثلاً 97.5" />
+              <label>Body Weight (kg)</label>
+              <input id="inpWeight" type="text" inputmode="decimal" lang="en" dir="ltr" placeholder="98.0" />
             </div>
             <div class="field">
-              <label>شدت درد کمر (۰ عالی، ۱۰ شدید)</label>
-              <input id="inpPain" type="number" min="0" max="10" placeholder="مثلاً 2" />
+              <label>Back Pain (0 - 10)</label>
+              <input id="inpPain" type="text" inputmode="numeric" lang="en" dir="ltr" placeholder="1" />
             </div>
           </div>
-          <button id="btnSaveLog" class="btn primary">ثبت وضعیت امروز</button>
+          <button id="btnSaveLog" type="button" class="btn primary">ثبت وضعیت امروز</button>
           <div id="chartWrap" style="width:100%;"></div>
           <div id="logList" class="log-list"></div>
         </div>
 
-        <!-- Workout History & Streak -->
         <div class="card">
-          <h3>🏆 تاریخچه جلسات و آمار پیشرفت</h3>
-          <div id="historySummary" class="stat-grid"></div>
+          <h3>🏆 تاریخچه جلسات تمرین</h3>
+          <div id="historySummary" class="stat-grid" dir="ltr"></div>
           <div id="historyList" class="log-list"></div>
         </div>
 
-        <!-- Calorie & Macro Calculator -->
         <div class="card">
-          <h3>🔥 محاسبه کالری لاغری سریع و عضله‌سازی</h3>
-          <div class="form-grid-3">
+          <h3>🔥 محاسبه کالری لاغری سریع و پروتئین</h3>
+          <div class="form-grid-3" dir="ltr">
             <div class="field">
-              <label>وزن (kg)</label>
-              <input id="calcWeight" type="number" value="98" />
+              <label>Weight (kg)</label>
+              <input id="calcWeight" type="text" inputmode="decimal" lang="en" dir="ltr" value="98" />
             </div>
             <div class="field">
-              <label>قد (cm)</label>
-              <input id="calcHeight" type="number" value="191" />
+              <label>Height (cm)</label>
+              <input id="calcHeight" type="text" inputmode="numeric" lang="en" dir="ltr" value="191" />
             </div>
             <div class="field">
-              <label>سن</label>
-              <input id="calcAge" type="number" value="26" />
+              <label>Age</label>
+              <input id="calcAge" type="text" inputmode="numeric" lang="en" dir="ltr" value="26" />
             </div>
           </div>
-          <div id="macroStats" class="stat-grid"></div>
+          <div id="macroStats" class="stat-grid" dir="ltr"></div>
           <p class="muted-note">
-            قانون غذای خانه: برنج و نان را نصف کن، گوشت/مرغ/حبوبات خورشت را بیشتر بکش و شب‌ها بدون برنج بخور تا هفته‌ای ۰.۷ تا ۱ کیلو چربی خالص کم کنی.
+            قانون غذای خانه: برنج و نان را نصف کن، گوشت/مرغ/حبوبات خورشت را بیشتر بکش و شب‌ها بدون برنج بخور.
           </p>
         </div>
       </section>
@@ -251,75 +281,57 @@
       <!-- TAB 4: SAFETY & PROGRESSION GUIDE -->
       <section id="tab-safety" class="tab-panel">
         <div class="card">
-          <h3>📈 بهترین روش علمی افزایش وزنه (Double Progression)</h3>
-          <div class="spine-tip">
-            <strong>موتور هوشمند این اپ خودکار این قانون را برای هر حرکت حساب می‌کند!</strong>
-          </div>
+          <h3>📈 بهترین روش افزایش وزنه (Double Progression)</h3>
           <ol class="steps-list">
-            <li><strong>مرحله ۱ — تثبیت وزنه و بالا بردن تکرار:</strong> مثلاً اگر محدوده حرکت <em>۱۰ تا ۱۲ تکرار</em> است، با وزنه فعلی (مثلاً ۴۵ کیلو) آنقدر تمرین کن تا در <strong>همه ست‌ها</strong> با فرم ۱۰۰٪ تمیز و بدون درد به سقف <strong>۱۲ تکرار</strong> برسی.</li>
-            <li><strong>مرحله ۲ — افزایش کنترل‌شده وزنه:</strong> وقتی همه ست‌ها به ۱۲ رسید و درد کمرت ≤ ۲ بود، اپ دکمه سبز <strong>«⬆️ آماده افزایش وزنه»</strong> را نشان می‌دهد. وزنه را فقط <strong>۱ تا ۲.۵ کیلو</strong> (برای پا ۵ کیلو) بالا ببر و از کف تکرار (۱۰) دوباره شروع کن!</li>
-            <li><strong>مرحله ۳ — قانون محافظت کمر (Auto-Deload):</strong> هر روز قبل تمرین درد کمرت را بالا انتخاب کن. اگر ۴ یا بیشتر بود، اپ خودکار پیشنهاد <strong>کاهش ۱۰٪ وزنه</strong> می‌دهد تا بدون آسیب عضله‌ات را حفظ کنی.</li>
-            <li><strong>ست‌های گرم‌کردن (Ramp-Up):</strong> قبل از اولین حرکت سنگین هر روز، ۲ ست سبک با <strong>۴۰٪ (۱۲ تکرار)</strong> و <strong>۶۵٪ (۶ تکرار)</strong> بزن — اپ عدد دقیقش را روی کارت حرکت نشان می‌دهد!</li>
+            <li><strong>مرحله ۱ (بالا بردن تکرار):</strong> وزنه را ثابت نگه دار تا در همه ست‌ها به سقف تکرار (مثلاً `12` تکرار) با فرم تمیز و بدون درد برسی.</li>
+            <li><strong>مرحله ۲ (افزایش خودکار وزنه):</strong> به محض رسیدن همه ست‌ها به سقف تکرار، دکمه سبز <strong>«⬆️ +2.5kg Level Up»</strong> بالای ست‌ها روشن می‌شود — با یک کلیک وزنه جدید ست می‌شود!</li>
+            <li><strong>مرحله ۳ (محافظ کمر):</strong> اگر درد کمر `4+` باشد، اپ خودکار ۱۵٪ وزنه را کم می‌کند تا مهره سمت راست کمرت تحریک نشود.</li>
           </ol>
         </div>
 
         <div class="card">
-          <h3>⛔ ۷ حرکت ممنوعه (قاتل کمر سمت راست تو)</h3>
+          <h3>⛔ ۷ حرکت ممنوعه برای کمر تو</h3>
           <div id="forbiddenList" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
 
         <div class="card">
-          <h3>⚙️ مدیریت داده‌ها و پشتیبان‌گیری</h3>
-          <p class="muted-note">تمام رکوردها، وزنه‌ها و تاریخچه جلساتت آفلاین روی گوشی ذخیره می‌شود. می‌توانی فایل پشتیبان بگیری یا هفته جدید را شروع کنی:</p>
+          <h3>⚙️ پشتیبان‌گیری و شروع هفته جدید</h3>
           <div class="ex-actions">
-            <button id="btnExportData" class="btn">💾 ذخیره پشتیبان (JSON)</button>
-            <button id="btnImportData" class="btn">📂 بازیابی پشتیبان</button>
+            <button id="btnExportData" type="button" class="btn">💾 دانلود بکاپ (JSON)</button>
+            <button id="btnImportData" type="button" class="btn">📂 بازیابی بکاپ</button>
             <input id="importFile" type="file" accept="application/json" style="display:none;" />
           </div>
-          <button id="btnResetWeek" class="btn danger-btn">↺ شروع هفته جدید (پاک کردن تیک ست‌ها — وزنه‌ها حفظ می‌شوند)</button>
+          <button id="btnResetWeek" type="button" class="btn danger-btn">↺ ریست تیک ست‌های این هفته (وزنه‌ها حفظ می‌شوند)</button>
         </div>
       </section>
     </main>
-
-    <!-- Floating Live Timer Bar -->
-    <div id="floatingTimer" class="floating-timer">
-      <div class="ft-left">
-        <span id="ftLabel" class="ft-title">استراحت بین ست</span>
-        <span id="ftTime" class="ft-time">01:00</span>
-      </div>
-      <div class="ft-actions">
-        <button id="ftMinus" class="ft-btn">-15s</button>
-        <button id="ftPlus" class="ft-btn">+15s</button>
-        <button id="ftStop" class="ft-btn stop">توقف</button>
-      </div>
-    </div>
 
     <!-- Toast Notification -->
     <div id="toast" class="toast"></div>
 
     <!-- Bottom Navigation -->
     <nav class="bottom-nav">
-      <button class="nav-btn active" data-tab="workout">
+      <button type="button" class="nav-btn active" data-tab="workout">
         <span class="ni">🏋️</span>
-        <span>تمرین ۵ روزه</span>
+        <span>تمرین</span>
       </button>
-      <button class="nav-btn" data-tab="timers">
+      <button type="button" class="nav-btn" data-tab="timers">
         <span class="ni">⏱️</span>
-        <span>تایمر و HIIT</span>
+        <span>تایمرها</span>
       </button>
-      <button class="nav-btn" data-tab="progress">
+      <button type="button" class="nav-btn" data-tab="progress">
         <span class="ni">📈</span>
         <span>تغذیه و وزن</span>
       </button>
-      <button class="nav-btn" data-tab="safety">
+      <button type="button" class="nav-btn" data-tab="safety">
         <span class="ni">🛡️</span>
-        <span>افزایش وزنه</span>
+        <span>راهنما</span>
       </button>
     </nav>
   </div>
 
-  <script src="./data.js"></script>
-  <script src="./animator.js"></script>
-  <script src="./app.js"></script>
+  <script src="./data.js?v=3"></script>
+  <script src="./animator.js?v=3"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>
