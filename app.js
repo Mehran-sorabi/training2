@@ -93,55 +93,163 @@
     toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
   }
 
-  // --- Web Audio API (Unlocked on first user gesture for iOS/Android) ---
+  // --- Dual-Engine Gym Alarm Sound (Loud Multi-Harmonic Web Audio + Pre-Unlocked Offline WAV Audio!) ---
   let audioCtx = null;
+  let alarmAudioEl = null;
+  let audioPrimed = false;
+
+  // Generate an offline PCM WAV alarm bell data URI (3 crisp rising gym chimes, 100% offline!)
+  function buildAlarmWavUri() {
+    try {
+      const sr = 22050;
+      const durSec = 1.25;
+      const numSamples = Math.floor(sr * durSec);
+      const buf = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buf);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sr, true);
+      view.setUint32(28, sr * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+
+      // 3 crisp gym bell chimes at 0.00s (880Hz), 0.32s (1175Hz), 0.64s (1568Hz)
+      const notes = [
+        { t0: 0.00, len: 0.28, f: 880 },
+        { t0: 0.30, len: 0.28, f: 1174.66 },
+        { t0: 0.60, len: 0.60, f: 1567.98 }
+      ];
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sr;
+        let val = 0;
+        for (const n of notes) {
+          if (t >= n.t0 && t < n.t0 + n.len) {
+            const lt = t - n.t0;
+            const env = Math.min(1, lt * 120) * Math.exp(-lt * 5.2);
+            val += (Math.sin(2 * Math.PI * n.f * lt) * 0.65
+                  + Math.sin(2 * Math.PI * n.f * 2 * lt) * 0.25
+                  + Math.sin(2 * Math.PI * n.f * 3 * lt) * 0.10) * env;
+          }
+        }
+        const clamped = Math.max(-1, Math.min(1, val * 0.92));
+        view.setInt16(44 + i * 2, Math.round(clamped * 32767), true);
+      }
+      const bytes = new Uint8Array(buf);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 4096) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 4096));
+      }
+      return 'data:audio/wav;base64,' + btoa(bin);
+    } catch {
+      return null;
+    }
+  }
+
   function ensureAudio() {
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (!alarmAudioEl) {
+        const uri = buildAlarmWavUri();
+        if (uri) {
+          alarmAudioEl = new Audio(uri);
+          alarmAudioEl.preload = 'auto';
+          alarmAudioEl.volume = 1.0;
+        }
+      }
+      // Prime HTML5 Audio silently on a direct user gesture so iOS/Android allows playing when timer finishes!
+      if (alarmAudioEl && !audioPrimed) {
+        audioPrimed = true;
+        alarmAudioEl.muted = true;
+        const p = alarmAudioEl.play();
+        if (p && p.then) {
+          p.then(() => {
+            alarmAudioEl.pause();
+            alarmAudioEl.currentTime = 0;
+            alarmAudioEl.muted = false;
+          }).catch(() => {
+            alarmAudioEl.muted = false;
+            audioPrimed = false;
+          });
+        }
+      }
     } catch {}
   }
-  document.addEventListener('pointerdown', ensureAudio, { once: true });
+  document.addEventListener('pointerdown', ensureAudio, { passive: true });
 
-  function beep(freq = 880, dur = 0.13, type = 'sine', vol = 0.25) {
+  function beep(freq = 880, dur = 0.16, type = 'triangle', vol = 0.6) {
     if (!state.soundOn) return;
     try {
       ensureAudio();
       if (!audioCtx) return;
+      const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = type;
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + dur);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
     } catch {}
   }
 
   function playFinishChime() {
-    beep(660, 0.14, 'triangle', 0.3);
-    setTimeout(() => beep(880, 0.16, 'triangle', 0.3), 160);
-    setTimeout(() => beep(1174, 0.28, 'triangle', 0.32), 340);
-    if (navigator.vibrate) navigator.vibrate([180, 90, 180]);
+    if (!state.soundOn) {
+      if (navigator.vibrate) navigator.vibrate([250, 100, 250, 100, 350]);
+      return;
+    }
+    // 1. Play pre-unlocked loud offline WAV gym bell (works best on iOS/Android!)
+    let playedWav = false;
+    try {
+      if (alarmAudioEl) {
+        alarmAudioEl.muted = false;
+        alarmAudioEl.volume = 1.0;
+        alarmAudioEl.currentTime = 0;
+        const p = alarmAudioEl.play();
+        if (p && p.catch) p.catch(() => {});
+        playedWav = true;
+      }
+    } catch {}
+
+    // 2. Also fire Web Audio loud 3-note gym bell (fallback / crisp boost)
+    if (!playedWav) {
+      beep(880, 0.24, 'triangle', 0.85);
+      setTimeout(() => beep(1174.66, 0.24, 'triangle', 0.85), 260);
+      setTimeout(() => beep(1567.98, 0.55, 'triangle', 0.9), 520);
+    } else {
+      setTimeout(() => beep(1567.98, 0.35, 'sine', 0.45), 600);
+    }
+    if (navigator.vibrate) navigator.vibrate([260, 100, 260, 100, 400]);
   }
 
   function playBoxingBell() {
-    beep(1046, 0.45, 'triangle', 0.35);
-    setTimeout(() => beep(1568, 0.45, 'sine', 0.22), 20);
-    if (navigator.vibrate) navigator.vibrate([240, 90, 240]);
+    if (!state.soundOn) return;
+    beep(1046, 0.55, 'triangle', 0.85);
+    setTimeout(() => beep(1568, 0.55, 'sine', 0.65), 25);
+    if (navigator.vibrate) navigator.vibrate([260, 90, 260]);
   }
 
   function playHiitCue(isSprint) {
+    if (!state.soundOn) return;
     if (isSprint) {
-      beep(980, 0.16, 'sawtooth', 0.25);
-      setTimeout(() => beep(1320, 0.24, 'sawtooth', 0.28), 180);
-      if (navigator.vibrate) navigator.vibrate([220, 60, 220]);
+      beep(980, 0.2, 'sawtooth', 0.7);
+      setTimeout(() => beep(1320, 0.32, 'sawtooth', 0.8), 200);
+      if (navigator.vibrate) navigator.vibrate([240, 70, 240]);
     } else {
-      beep(520, 0.22, 'sine', 0.24);
-      if (navigator.vibrate) navigator.vibrate([140]);
+      beep(587, 0.3, 'triangle', 0.65);
+      if (navigator.vibrate) navigator.vibrate([160]);
     }
   }
 
@@ -209,6 +317,7 @@
   }
 
   function startCountdown(seconds, label = 'REST', mode = 'rest') {
+    ensureAudio();
     const dur = Math.max(5, Number(seconds) || 60);
     if (timerId) clearInterval(timerId);
     timerTotalSec = dur;
@@ -221,7 +330,7 @@
     topTimerBar.classList.add('visible');
     mainRestStatus.textContent = mode === 'rest' ? `Resting (${dur}s)...` : label;
     renderActiveTimer();
-    beep(620, 0.09);
+    beep(660, 0.11, 'triangle', 0.5);
 
     timerId = setInterval(tickCountdown, 250);
   }
@@ -232,7 +341,7 @@
 
     if (rem > 0 && rem <= 3 && rem !== lastBeepSec) {
       lastBeepSec = rem;
-      beep(740, 0.07);
+      beep(880, 0.12, 'triangle', 0.65);
     }
 
     if (rem <= 0) {
@@ -293,6 +402,16 @@
   document.getElementById('btnAddRest').addEventListener('click', () => adjustCountdown(15));
   document.getElementById('btnSubRest').addEventListener('click', () => adjustCountdown(-15));
   document.getElementById('btnResetRest').addEventListener('click', stopCountdown);
+  document.getElementById('btnTestAlarm').addEventListener('click', () => {
+    ensureAudio();
+    if (!state.soundOn) {
+      state.soundOn = true;
+      saveState();
+      syncTopButtons();
+    }
+    playFinishChime();
+    showToast('🔔 زنگ پایان تایمر تست شد!');
+  });
 
   // --- HIIT Bike & Boxing Timers (Wall-Clock Accurate) ---
   let hiitTimer = null;
@@ -1535,7 +1654,13 @@
     state.soundOn = !state.soundOn;
     saveState();
     syncTopButtons();
-    if (state.soundOn) beep(760, 0.1);
+    if (state.soundOn) {
+      ensureAudio();
+      playFinishChime();
+      showToast('🔊 صدای زنگ تایمر روشن شد');
+    } else {
+      showToast('🔇 صدا خاموش شد');
+    }
   });
 
   themeBtn.addEventListener('click', () => {
@@ -1546,7 +1671,7 @@
 
   // Service worker with automatic immediate update activation
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js?v=4').then((reg) => {
+    navigator.serviceWorker.register('./sw.js?v=5').then((reg) => {
       reg.update().catch(() => {});
     }).catch(() => {});
   }

@@ -326,23 +326,23 @@ window.TRAINING_DATA = {
       color: '#22c55e',
       exercises: [
         {
-          id: 'd2-legpress',
-          nameEn: 'Leg Press (Strict Neutral Pelvis)',
-          nameFa: 'پرس پا دستگاه (با کمر قفل روی تشک)',
+          id: 'd2-goblet-box',
+          nameEn: 'Dumbbell Goblet Box Squat (Spine-Safe)',
+          nameFa: 'اسکوات گابلت روی نیمکت (جایگزین ایمن پرس پا)',
           sets: 4,
           reps: '۱۰ تا ۱۲ تکرار',
           minReps: 10,
           maxReps: 12,
-          stepKg: 5,
-          restSeconds: 90,
-          defaultWeight: 100,
-          muscles: ['چهارسر ران', 'باسن', 'کالری‌سوزی بالا'],
-          anim: 'legPress',
+          stepKg: 2,
+          restSeconds: 75,
+          defaultWeight: 16,
+          muscles: ['چهارسر ران', 'باسن', 'شکم عمقی', 'کالری‌سوزی بالا'],
+          anim: 'gobletBoxSquat',
           steps: [
-            'پاها عرض شانه روی صفحه؛ کمر و باسن را کامل به تشک قفل کنید و دستگیره‌های بغل را محکم بگیرید.',
-            'وزنه را فقط تا جایی پایین بیاورید که باسن حتی ۱ میلی‌متر از تشک بلند نشود، سپس با پاشنه هل دهید.'
+            'یک دمبل را عمودی جلوی سینه بگیرید و جلوی یک نیمکت بایستید.',
+            'باسن را به عقب ببرید تا خیلی آرام باسن به نیمکت بخورد (کمر ۱۰۰٪ صاف بدون گرد شدن)، سپس با فشار پاشنه‌ها بلند شوید.'
           ],
-          spineTip: 'خط قرمز مهم: اگر پایین‌ترین نقطه باسن بلند شود به دیسک فشار می‌آید — دامنه را کنترل‌شده نگه دارید.'
+          spineTip: 'نیمکت جلوی گرد شدن لگن (Butt Wink) را می‌گیرد و نگه داشتن دمبل جلو سینه شکم را قفل و کمر را کاملاً ایمن می‌کند!'
         },
         {
           id: 'd2-split',
@@ -364,24 +364,22 @@ window.TRAINING_DATA = {
           spineTip: 'میل ۱۰ درجه به جلو جلوی قوس کمر را می‌گیرد و یک‌سوم اسکات هالتر به ستون فقرات فشار می‌آورد!'
         },
         {
-          id: 'd2-seated-curl',
+          id: 'd2-ball-curl',
           superset: 'سوپرست A1',
-          nameEn: 'Seated Leg Curl',
-          nameFa: 'پشت پا دستگاه نشسته (نه خوابیده!)',
+          nameEn: 'Stability Ball Hamstring Curl (No Back Arch)',
+          nameFa: 'پشت پا روی توپ جیم‌بال (جایگزین پشت پا خوابیده)',
           sets: 3,
           reps: '۱۲ تا ۱۵ تکرار',
           minReps: 12,
           maxReps: 15,
-          stepKg: 2.5,
           restSeconds: 60,
-          defaultWeight: 40,
-          muscles: ['همسترینگ (پشت ران)'],
-          anim: 'seatedLegCurl',
+          muscles: ['همسترینگ (پشت ران)', 'باسن', 'شکم عمقی'],
+          anim: 'ballLegCurl',
           steps: [
-            'پشت را کامل به صندلی بچسبانید و پد ران را محکم قفل کنید.',
-            'پاها را با قدرت خم کنید، ۱ ثانیه مکث کنید و در ۳ ثانیه آهسته برگردانید.'
+            'به پشت روی مت دراز بکشید و هر دو پاشنه را روی توپ جیم‌بال بگذارید (اگر توپ نبود، دو حوله زیر پاشنه روی کف صاف بگذارید).',
+            'باسن را فقط تا خط صاف بالا بیاورید، سپس با پاشنه‌ها توپ را به سمت باسن جمع کنید و در ۳ ثانیه آرام صاف کنید.'
           ],
-          spineTip: 'هرگز پشت پا خوابیده (Lying Leg Curl) نزنید! مدل نشسته ۱۰۰٪ ایمن‌تر برای کمر شماست.'
+          spineTip: 'بهترین جایگزین برای باشگاه‌هایی که پشت پا نشسته ندارند — همسترینگ را شدید می‌سوزاند با صفر قوس به عقب روی کمر!'
         },
         {
           id: 'd2-leg-ext',
@@ -792,23 +790,22 @@ window.TRAINING_DATA = {
           spineTip: 'عدم تقارن پای راست و چپ را برطرف می‌کند و ضربان قلب را برای چربی‌سوزی بالا می‌برد.'
         },
         {
-          id: 'd5-seated-curl',
+          id: 'd5-ball-curl',
           superset: 'سوپرست A1',
-          nameEn: 'Seated Leg Curl (3-Sec Negative)',
-          nameFa: 'پشت پا نشسته (برگشت آهسته ۳ ثانیه‌ای)',
+          nameEn: 'Stability Ball Leg Curl (Slow 3s Negative)',
+          nameFa: 'پشت پا توپ جیم‌بال (برگشت آهسته ۳ ثانیه‌ای)',
           sets: 4,
           reps: '۱۰ تا ۱۲ تکرار',
           minReps: 10,
           maxReps: 12,
-          stepKg: 2.5,
           restSeconds: 60,
-          defaultWeight: 42.5,
-          muscles: ['همسترینگ (پشت ران)'],
-          anim: 'seatedLegCurl',
+          muscles: ['همسترینگ (پشت ران)', 'باسن', 'ثبات کمر'],
+          anim: 'ballLegCurl',
           steps: [
-            'با قدرت خم کنید و در ۳ ثانیه کامل و آهسته پا را به بالا برگردانید.'
+            'پاشنه‌ها روی توپ جیم‌بال (یا سلایدر/حوله روی زمین)؛ باسن در خط صاف باشد.',
+            'با قدرت توپ را به سمت باسن جمع کنید و در ۳ ثانیه کامل و آهسته پاها را صاف کنید (یا تک‌پا برای سخت‌تر شدن!).'
           ],
-          spineTip: 'همسترینگ قوی بدون هیچ فشار به مهره‌های کمر.'
+          spineTip: 'هیچ‌وقت سراغ Lying Leg Curl (پشت پا خوابیده) دوپا نروید؛ این حرکت با صفر قوس کمر، همسترینگ قوی‌تر می‌سازد.'
         },
         {
           id: 'd5-calf',
@@ -880,12 +877,12 @@ window.TRAINING_DATA = {
   ],
 
   forbidden: [
-    { name: 'Lying Leg Curl (پشت پا دستگاه خوابیده)', why: 'باعث قوس شدید کمر زیر فشار همسترینگ می‌شود — حتماً جایش Seated Leg Curl (نشسته) بزنید!' },
+    { name: 'Lying Leg Curl (پشت پا دستگاه خوابیده)', why: 'باعث قوس شدید کمر زیر فشار همسترینگ می‌شود — حتماً جایش Stability Ball Leg Curl یا پشت پا سیم‌کش تک‌پا بزنید!' },
+    { name: 'Heavy Deep Leg Press (پرس پا سنگین با بلند شدن باسن)', why: 'وقتی زانو زیادی به سینه نزدیک شود لگن گرد (Butt Wink) شده و دیسک و مهره ملتهب می‌شود — جایگزین: Goblet Box Squat و Split Squat' },
+    { name: 'Outdoor Running / Jogging (دویدن روی زمین سفت)', why: 'با وزن ۹۸ کیلو هر کیلومتر حدود ۱۰۰۰ ضربه ۲۵۰ کیلویی به مهره سمت راست وارد می‌کند — جایگزین: دوچرخه ثابت، HIIT دوچرخه و اسکی فضایی' },
     { name: 'Standing Overhead Press (سرشانه ایستاده)', why: 'فشار عمودی + قوس به عقب کمر — جایگزین: Seated Machine Shoulder Press با تکیه‌گاه' },
-    { name: 'Barbell Back Squat & Deadlift (اسکات هالتر و ددلیفت)', why: 'فشار عمودی و برشی سنگین روی مهره‌ها — جایگزین: Leg Press کنترل‌شده و Split Squat' },
+    { name: 'Barbell Back Squat & Deadlift (اسکات هالتر و ددلیفت)', why: 'فشار عمودی و برشی سنگین روی مهره‌ها — جایگزین: Goblet Box Squat و Hip Thrust خنثی' },
     { name: 'Bent-Over Barbell Row (زیربغل هالتر خم)', why: 'نگه‌داشتن طولانی کمر در حالت خم زیر وزنه — جایگزین: Chest-Supported Machine Row' },
-    { name: 'Back Extension / Cobra / Superman (فیله کمر و قوس عقب)', why: 'مستقیماً مفصل فاست سمت راست کمر را روی هم فشرده و ملتهب می‌کند!' },
-    { name: 'Sit-Ups & Weighted Russian Twists (درازونشست و چرخش روسی)', why: 'خم و چرخاندن تکراری دیسک و مفاصل — جایگزین: Dead Bug، RKC Plank و Pallof Press' },
-    { name: 'Running / Jumping / Aggressive Bench Arch (دویدن و قوس زیاد پرس سینه)', why: 'ضربه عمودی مداوم به مهره‌ها — جایگزین: دوچرخه ثابت، HIIT دوچرخه و پیاده‌روی روی شیب ۶–۸٪' }
+    { name: 'Back Extension / Cobra / Sit-Ups / Russian Twists', why: 'مستقیماً مفصل فاست سمت راست کمر را فشرده و ملتهب می‌کند — جایگزین: Dead Bug، RKC Plank و Pallof Press' }
   ]
 };

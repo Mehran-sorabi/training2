@@ -1,12 +1,12 @@
-const CACHE_NAME = 'spinesafe-v4';
+const CACHE_NAME = 'spinesafe-v5';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=4',
-  './data.js?v=4',
-  './animator.js?v=4',
-  './app.js?v=4',
-  './manifest.json?v=4',
+  './styles.css?v=5',
+  './data.js?v=5',
+  './animator.js?v=5',
+  './app.js?v=5',
+  './manifest.json?v=5',
   './icon.svg'
 ];
 

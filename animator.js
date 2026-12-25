@@ -157,6 +157,24 @@
     },
 
     /* ============ DAY 2 — LOWER A ============ */
+    gobletBoxSquat: {
+      duration: 3.4,
+      phases: ['Hold dumbbell at chest — stand in front of bench', 'Sit hips back cleanly to tap bench (NO back round!)', 'Pause lightly on bench — neutral spine locked', 'Drive through mid-foot & squeeze glutes up'],
+      prop: 'gobletBox',
+      highlight: ['hip', 'rKn', 'lKn'],
+      spineGuide: true,
+      poseA: { head: [192, 40], neck: [192, 58], hip: [188, 110], lSh: [190, 64], lEl: [204, 90], lHa: [216, 74], rSh: [194, 64], rEl: [208, 90], rHa: [220, 74], lKn: [192, 144], lFt: [190, 178], rKn: [196, 144], rFt: [194, 178] },
+      poseB: { head: [180, 74], neck: [174, 92], hip: [148, 134], lSh: [176, 98], lEl: [192, 120], lHa: [206, 102], rSh: [180, 98], rEl: [196, 120], rHa: [210, 102], lKn: [198, 136], lFt: [190, 178], rKn: [202, 136], rFt: [194, 178] }
+    },
+    ballLegCurl: {
+      duration: 3.4,
+      phases: ['Heels on gym ball — lift hips to straight line', 'Curl ball toward glutes squeezing hamstrings', 'Hold 1s — ZERO arch in lower back!', 'Roll ball back out slowly (3 sec)'],
+      prop: 'stabilityBall',
+      highlight: ['hip', 'rKn', 'rFt'],
+      spineGuide: true,
+      poseA: { head: [84, 162], neck: [104, 166], hip: [172, 140], lSh: [108, 166], lEl: [134, 170], lHa: [164, 172], rSh: [112, 166], rEl: [138, 170], rHa: [168, 172], lKn: [222, 128], lFt: [268, 122], rKn: [226, 130], rFt: [272, 124] },
+      poseB: { head: [84, 162], neck: [104, 166], hip: [172, 126], lSh: [108, 166], lEl: [134, 170], lHa: [164, 172], rSh: [112, 166], rEl: [138, 170], rHa: [168, 172], lKn: [212, 92], lFt: [232, 128], rKn: [216, 94], rFt: [236, 130] }
+    },
     legPress: {
       duration: 3.4,
       phases: ['Hips & lower back GLUED to pad', 'Lower sled to ~90° knee bend', 'STOP before hips curl off pad!', 'Drive smoothly through mid-foot/heels'],
@@ -655,6 +673,41 @@
 
     if (prop === 'suitcaseDB') {
       drawDumbbell(ctx, pose.rHa[0], pose.rHa[1] + 4, accent, 14);
+    }
+
+    if (prop === 'gobletBox') {
+      // Bench behind lifter to control safe squat depth + dumbbell at chest
+      ctx.fillStyle = '#475569';
+      ctx.beginPath();
+      ctx.roundRect(108, 138, 54, 10, 4);
+      ctx.fill();
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(118, 148); ctx.lineTo(118, 180);
+      ctx.moveTo(152, 148); ctx.lineTo(152, 180);
+      ctx.stroke();
+      drawDumbbell(ctx, pose.rHa[0], pose.rHa[1], accent, 12);
+    }
+
+    if (prop === 'stabilityBall') {
+      // Mat under back + Swiss ball rolling under heels!
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(56, 172, 150, 10, 5);
+      ctx.fill();
+      ctx.stroke();
+      const bx = pose.rFt[0] - 4;
+      const by = 152;
+      ctx.fillStyle = 'rgba(34, 197, 94, 0.18)';
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(bx, by, 28, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
     }
 
     if (prop === 'legPressMachine') {
